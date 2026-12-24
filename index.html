@@ -9,4 +9,17 @@ textarea{width:100%;box-sizing:border-box;height:55vh;font-family:'DeAI Mark';fo
 <h1>去AI味标记字体 DeAI Mark</h1>
 <p>260 个套话词组编在字体里，打字即标波浪线：红粗=重灾，橙=中，黄细=轻。删改文字标记实时变。试试打「值得注意的是」「综上所述」「赋能」，或者粘一段 AI 文案进来。生僻字不在演示版字集里，会用系统字体显示。</p>
 <textarea>值得注意的是，在当今快速发展的时代，赋能已经成为行业共识。综上所述，这意味着我们要 delve into the digital landscape。Furthermore, it is important to note that 这件事很重要。</textarea>
+<h2 style="font-size:16px;margin:28px 0 8px">下载字体</h2>
+<p>
+<a href="https://github.com/deai-mark/deai-mark/raw/main/DeAI-Mark.ttf">DeAI-Mark.ttf</a>（2.4 MB，完整版 7,542 字，Mac 双击安装，Windows 右键安装，Pages、Word、Keynote 里选 DeAI Mark）<br>
+<a href="https://github.com/deai-mark/deai-mark/raw/main/DeAI-Mark.woff2">DeAI-Mark.woff2</a>（1.0 MB，网页版）<br>
+<a href="https://github.com/deai-mark/deai-mark">GitHub 仓库</a>（词表 phrases.json、构建脚本、许可证都在里面，可改词表自己重编）
+</p>
+<p>网页里用，不下载也行，贴这段 CSS：</p>
+<pre style="background:#f0f0f0;padding:12px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5">@font-face {
+  font-family: 'DeAI Mark';
+  src: url('https://cdn.jsdelivr.net/gh/deai-mark/deai-mark@main/DeAI-Mark.woff2') format('woff2');
+}
+textarea { font-family: 'DeAI Mark'; }</pre>
+<p>底字体 Noto Sans SC，SIL Open Font License 1.1，可商用、可再分发，字体本身不能单独售卖。需要支持 OpenType calt 的环境，浏览器和文档软件默认都开着；iOS 只有带字体选择器的应用能用装好的字体，微信和备忘录改不了。</p>
 </body></html>
