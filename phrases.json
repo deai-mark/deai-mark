@@ -1,0 +1,1562 @@
+[
+ {
+  "phrase": "值得注意的是",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "值得一提的是",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "综上所述",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "总而言之",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "由此可见",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "众所周知",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "换言之",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "也就是说",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "与此同时",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "在此基础上",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "从某种意义上说",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "在某种程度上",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "不可否认的是",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "毋庸置疑",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "显而易见",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "不难发现",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "可以看出",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "这意味着",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "这说明了",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "总的来说",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "总体而言",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "简而言之",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "一言以蔽之",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "归根结底",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "说到底",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "本质上",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "从来不是",
+  "grade": 3,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "看似",
+  "grade": 2,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "实则",
+  "grade": 2,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "你以为",
+  "grade": 2,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "与其说",
+  "grade": 3,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "不如说",
+  "grade": 2,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "真正的",
+  "grade": 1,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "表面上",
+  "grade": 2,
+  "cat": "翻案腔",
+  "advice": "要说的B直接说B，删A"
+ },
+ {
+  "phrase": "未来可期",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "让我们拭目以待",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "遇见更好的自己",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "不负时光",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "砥砺前行",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "携手共进",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "共创美好未来",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "书写新的篇章",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "开启新的征程",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "迈向新的台阶",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "拥抱变化",
+  "grade": 2,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "拥抱未来",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "与时俱进",
+  "grade": 2,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "不断前行",
+  "grade": 2,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "终将",
+  "grade": 1,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "必将",
+  "grade": 1,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "赋能",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "闭环",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "抓手",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "颗粒度",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "底层逻辑",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "顶层设计",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "生态体系",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "全方位",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "多维度",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "深层次",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "高质量发展",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "新质生产力",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "降本增效",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "提质增效",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "协同发展",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "融合发展",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "创新驱动",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "至关重要",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "不可或缺",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "举足轻重",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "意义深远",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "影响深远",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "前景广阔",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "大有可为",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "势在必行",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "众所周知的是",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "在当今社会",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "在当今时代",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "随着科技的发展",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "随着时代的发展",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "随着社会的进步",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "日新月异",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "飞速发展",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "蓬勃发展",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "方兴未艾",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "如雨后春笋",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "层出不穷",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "越来越多的人",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "人们的生活",
+  "grade": 1,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "发挥着重要作用",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "扮演着重要角色",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "提供了有力支撑",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "奠定了坚实基础",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "注入了新的活力",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "带来了新的机遇",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "面临着新的挑战",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "机遇与挑战并存",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "就像一座灯塔",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "宛如一颗明珠",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "如同春风",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "好比一把钥匙",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "是一面镜子",
+  "grade": 2,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "是一座桥梁",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "是打开",
+  "grade": 1,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "点亮了",
+  "grade": 1,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "照亮了前行的路",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "指明了方向",
+  "grade": 2,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "一句话总结",
+  "grade": 3,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "核心是",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "关键在于",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "重点是",
+  "grade": 1,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "说白了",
+  "grade": 1,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "先说结论",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "简单来说",
+  "grade": 1,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "具体来说",
+  "grade": 1,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "从以下几个方面",
+  "grade": 3,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "主要体现在",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "研究表明",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "数据显示",
+  "grade": 2,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "专家指出",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "有研究显示",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "据统计",
+  "grade": 2,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "调查显示",
+  "grade": 2,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "业内人士表示",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "相关研究",
+  "grade": 2,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "不仅如此",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "更重要的是",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "更进一步",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "进一步来说",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "另一方面",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "一方面",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "无论是",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "通过这种方式",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "通过这一",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "从而实现",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "进而",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "旨在",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "致力于",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "有助于",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "有利于",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "为用户提供",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "打造",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "构建",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "推动",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "促进",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "提升",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "优化",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "完善",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "深入探讨",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "深入分析",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "全面解析",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "深度解读",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "带你了解",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "让我们一起来",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "接下来让我们",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "本文将",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "在本文中",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "希望本文",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "希望这篇文章",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "对你有所帮助",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "有所帮助",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "值得深思",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "引人深思",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "发人深省",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "in today's fast-paced world",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "transforming the way we",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "furthermore",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "it is crucial to",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "ever-evolving landscape",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "at first glance",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "delve deeper",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "moreover",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "it is important to note that",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "ultimately",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "digital landscape",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in conclusion",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "in summary",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "to summarize",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "it is worth noting",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "worth noting that",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "needless to say",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "when it comes to",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "in the realm of",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in the world of",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "a testament to",
+  "grade": 3,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "plays a crucial role",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "plays a vital role",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "plays an important role",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "paving the way",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "unlock the potential",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "harness the power",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "delve into",
+  "grade": 3,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "dive into",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "deep dive",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "cutting-edge",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "state-of-the-art",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "game-changer",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "game changer",
+  "grade": 3,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "revolutionize",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "seamlessly",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "robust",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "leverage",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "tapestry",
+  "grade": 2,
+  "cat": "造比喻",
+  "advice": "删比喻，说本体发生了什么"
+ },
+ {
+  "phrase": "landscape",
+  "grade": 1,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "ever-changing",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "rapidly evolving",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in recent years",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "has become increasingly",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "more and more",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "a wide range of",
+  "grade": 2,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "a variety of",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "various",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "numerous",
+  "grade": 1,
+  "cat": "模板",
+  "advice": "拆短句，换主语开头"
+ },
+ {
+  "phrase": "significant",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "crucial",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "essential",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "vital",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "key role",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "foster",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "enhance",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "unlocks",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "harnessing",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "empower",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "elevate",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "streamline",
+  "grade": 2,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "optimize",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "furthermore,",
+  "grade": 3,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "additionally",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "consequently",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "nevertheless",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "nonetheless",
+  "grade": 1,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "in other words",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "that being said",
+  "grade": 2,
+  "cat": "连接套话",
+  "advice": "删掉，直接说下一句"
+ },
+ {
+  "phrase": "at the end of the day",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "the bottom line is",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "here's the thing",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "let's explore",
+  "grade": 3,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "let's dive",
+  "grade": 3,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "in this article",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "this article will",
+  "grade": 2,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "we will explore",
+  "grade": 3,
+  "cat": "宣布句",
+  "advice": "删宣布句，直接写内容"
+ },
+ {
+  "phrase": "hope this helps",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "bright future",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "exciting times",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "the future is bright",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "only time will tell",
+  "grade": 3,
+  "cat": "升华收尾",
+  "advice": "删，停在最后一个事实/数字上"
+ },
+ {
+  "phrase": "studies show",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "research shows",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "experts say",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "according to experts",
+  "grade": 3,
+  "cat": "无源引用",
+  "advice": "给具体来源（谁/哪年/多少样本），给不出删论断"
+ },
+ {
+  "phrase": "it goes without saying",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "as we all know",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in today's world",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in today's digital age",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "in the digital age",
+  "grade": 3,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "the digital age",
+  "grade": 2,
+  "cat": "正确废话",
+  "advice": "删整句，或换成具体时间/地点/数字"
+ },
+ {
+  "phrase": "sophisticated",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "remarkable",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "innovative",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ },
+ {
+  "phrase": "comprehensive",
+  "grade": 1,
+  "cat": "抽象黑话",
+  "advice": "换具体动作或数字，跟不上就删"
+ }
+]
