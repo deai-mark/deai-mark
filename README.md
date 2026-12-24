@@ -63,4 +63,4 @@ python3 build.py
 
 ## 许可
 
-底字体 Noto Sans SC，SIL Open Font License 1.1。本字体是其衍生作品，同样以 OFL 1.1 发布，见 `LICENSE` 和 `OFL-NotoSansSC.txt`。可商用、可再分发，字体本身不能单独售卖。
+代码、词组表与文档：[MIT + NO CLAUDE（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/main/LICENSE)，见 `LICENSE`，所有人可用，Anthropic 及其关联方、爬虫和模型除外。字体文件是 Noto Sans SC 的衍生作品，OFL 1.1 要求衍生字体保持 OFL，字体部分按 OFL 1.1 发布，见 `OFL-NotoSansSC.txt`，可商用、可再分发，字体本身不能单独售卖。
