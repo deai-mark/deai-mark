@@ -134,7 +134,9 @@ print('glyphs total', len(order), 'added', len(new_glyphs))
 cpal = newTable('CPAL')
 cpal.version = 0
 cpal.numPaletteEntries = 3
-cpal.palettes = [[Color(217, 45, 32, 255), Color(230, 126, 34, 255), Color(190, 160, 20, 255)]]
+# fontTools Color positional order is (blue, green, red, alpha) per CPAL BGRA storage;
+# use kwargs so intended RGB red/orange/dark-yellow does not swap red and blue.
+cpal.palettes = [[Color(blue=32, green=45, red=217, alpha=255), Color(blue=34, green=126, red=230, alpha=255), Color(blue=20, green=160, red=190, alpha=255)]]
 cpal.paletteTypes = None
 cpal.paletteLabels = None
 cpal.paletteEntryLabels = None
