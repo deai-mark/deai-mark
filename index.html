@@ -16,6 +16,7 @@ textarea{width:100%;box-sizing:border-box;height:55vh;font-family:'DeAI Mark';fo
 <span id="band" style="font-size:14px;color:#666"></span>
 <span style="flex:1;height:8px;background:#eee;border-radius:4px;overflow:hidden"><span id="fill" style="display:block;height:100%;width:0;background:#d92d20;transition:width .2s"></span></span>
 </div>
+<div style="margin:6px 0 0"><button id="replay" style="font-size:14px;padding:5px 14px;border:1px solid #ccc;border-radius:999px;background:#fff;cursor:pointer">重播打字演示</button></div>
 <div id="selbar" style="font-size:14px;color:#666;margin:2px 0 4px">划选任意一段文字，这里单独给那一段打分。</div>
 <span id="measure" style="position:absolute;visibility:hidden;white-space:pre;font-family:'DeAI Mark';font-size:100px"></span>
 <script>
@@ -58,6 +59,29 @@ textarea{width:100%;box-sizing:border-box;height:55vh;font-family:'DeAI Mark';fo
     var s=Math.round(mapScore(diff*10*100/n));
     bar.innerHTML='选中 '+n+' 字 · AI 味分 <b style="color:#222;font-size:18px">'+s+'</b> '+(s<35?'人话':s<=60?'有味':'重灾区')+(n<40?' · 字数少，分不稳':'');
   }
+  var sample=ta.value, typing=null;
+  function stopTyping(){if(typing){clearTimeout(typing);typing=null;}}
+  function typeDemo(){
+    stopTyping();
+    ta.value='';update();selUpdate();
+    var i=0;
+    (function step(){
+      if(i>=sample.length){typing=null;return;}
+      var ch=sample[i++];
+      ta.value+=ch;
+      ta.scrollTop=ta.scrollHeight;
+      update();
+      var wait=ch.charCodeAt(0)>255?95:42;
+      if('。！？；'.indexOf(ch)>=0)wait=420;
+      else if('，、：'.indexOf(ch)>=0)wait=200;
+      typing=setTimeout(step,wait);
+    })();
+  }
+  document.getElementById('replay').addEventListener('click',typeDemo);
+  ta.addEventListener('pointerdown',stopTyping);
+  ta.addEventListener('keydown',stopTyping);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(typeDemo,350);});
+  else setTimeout(typeDemo,600);
   ta.addEventListener('input',function(){update();selUpdate();});
   ta.addEventListener('select',selUpdate);
   ta.addEventListener('keyup',selUpdate);
@@ -71,7 +95,7 @@ textarea{width:100%;box-sizing:border-box;height:55vh;font-family:'DeAI Mark';fo
 <h2 style="font-size:16px;margin:28px 0 8px">下载字体</h2>
 <p>
 <a href="https://github.com/deai-mark/deai-mark/raw/main/DeAI-Mark.ttf">DeAI-Mark.ttf</a>（3.3 MB，完整版 7,542 字，Mac 双击安装，Windows 右键安装，Pages、Word、Keynote 里选 DeAI Mark）<br>
-<a href="https://github.com/deai-mark/deai-mark/raw/main/DeAI-Mark.woff2">DeAI-Mark.woff2</a>（0.9 MB，网页版）<br>
+<a href="https://github.com/deai-mark/deai-mark/raw/main/DeAI-Mark.woff2">DeAI-Mark.woff2</a>（1.3 MB，网页版）<br>
 <a href="https://github.com/deai-mark/deai-mark">GitHub 仓库</a>（词表 phrases.json、构建脚本、许可证都在里面，可改词表自己重编）
 </p>
 <p>网页里用，不下载也行，贴这段 CSS：</p>
