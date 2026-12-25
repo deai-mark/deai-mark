@@ -24,6 +24,21 @@
 textarea { font-family: 'DeAI Mark'; }
 ```
 
+## 整段打分（ss01 宽度编码）
+
+字体里还藏了一个整段打分器，机制同 Slop Sans：`ss01` 打开后，260 个词组（按等级）和 1,689 个字 n-gram 碎片（权重同去 AI 味小模型 deai 的碎片表）命中时，序列末字的 advance 宽度会多出几个单位。AI 味越重的文本，开 ss01 后越宽。字体自己显示不出数字，量宽度差就能算分：
+
+```js
+// 同一文本量两次宽度（关 calt 防标记字形干扰），差值换算密度再映射 0-100
+el.style.fontFeatureSettings = '"calt" 0, "ss01" 0';
+const w0 = el.getBoundingClientRect().width;
+el.style.fontFeatureSettings = '"calt" 0, "ss01" 1';
+const w1 = el.getBoundingClientRect().width;
+// font-size 100px 时 1 单位 = 0.1px；density = (w1-w0)*10*100/字数
+```
+
+演示页已接好，边打边出分。校准口径：人话样本密度约 0-30，套话密的 AI 文案 400-1100，演示页用分段线性映射到 0-100（<35 人话，35-60 有味，>60 重灾区）。字数少于 40 分不稳。分数是风格提醒，不是作者鉴定。
+
 ## 环境要求
 
 需要支持 OpenType `calt` 的整形引擎，浏览器、iOS、安卓、Windows 默认都开着，不用设置。颜色走 COLR v0，Safari 和 iOS 支持；不支持彩色层的应用里波浪线退化为文字同色，标记还在。
@@ -57,7 +72,7 @@ python3 build.py
 
 ## 局限
 
-- 只标词组，不给整段打分。分数在字体里显示不出来。
+- 整段分靠量 ss01 宽度差，字体本身不显示数字；结构信号（句长均匀、无数字、升华收尾）字体编码不了，分比完整模型保守。
 - 字集是 GB2312 加 ASCII 加全角标点加词组字，共 7,542 字。生僻字走系统字体回退。
 - 标记是提醒不是判决。套话词用对地方没问题，全文都是才有问题。
 

@@ -46,6 +46,7 @@ from fontTools.ttLib.tables.ttProgram import Program
 font = TTFont(HERE / 'base-subset.ttf')
 cmap = font.getBestCmap()
 glyf, hmtx = font['glyf'], font['hmtx']
+_vmtx_old = dict(font['vmtx'].metrics) if 'vmtx' in font else {}
 order = font.getGlyphOrder()
 
 phrase_chars = sorted(set(''.join(p['phrase'] for p in phrases)))
@@ -102,6 +103,13 @@ order = list(font.getGlyphOrder())
 font.setGlyphOrder(order)
 font['maxp'].numGlyphs = len(order)
 font['hhea'].numberOfHMetrics = len(order)
+if 'vmtx' in font:
+    _vmtx = font['vmtx']
+    _vmtx.metrics = dict(_vmtx_old)
+    for _name in new_glyphs:
+        _base = _name.rsplit('.mark', 1)[0]
+        _vmtx.metrics[_name] = _vmtx_old.get(_base, (1000, 0))
+    font['vhea'].numberOfVMetrics = len(order)
 for name in new_glyphs:
     glyf[name].recalcBounds(glyf)
 print('glyphs total', len(order), 'added', len(new_glyphs))
@@ -177,6 +185,71 @@ for p in sorted_phrases:
     marked = ' '.join(f"{s}' lookup MARK{p['grade']}" for s in seq)
     lines.append(f'  sub {marked};')
 lines.append('} calt;')
+
+# ---------- 5b. ss01 整段打分（宽度编码） ----------
+# 同 Slop Sans 机制、权重来自自家 deai 模型：词组按等级、n-gram 碎片按
+# deai.bin 同表权重，命中序列末字 advance 加 dx（upm=1000）。
+# 编辑器量 ss01 开/关的文本宽度差 / 字数，映射 0-100 分。字体本身不显示数字。
+import re as _re
+from collections import Counter as _Counter, defaultdict as _dd
+FUNC_CHARS = set("的了是在和与及或而之也都就把被让给对从到为以于")
+EN_STOP = {"ation","tions","ingly","ments","ness","ities","ative","ively",
+           "ously","eous","ious","tion","sion","ment","able","ible","ful",
+           "less","ing","ers","est"}
+def _phrase_ngrams(phrase):
+    out = []
+    if _re.search(r"[\u4e00-\u9fff]", phrase):
+        t = "".join(_re.findall(r"[\u4e00-\u9fff]", phrase))
+        for n in (2, 3, 4):
+            for i in range(len(t) - n + 1):
+                g = t[i:i+n]
+                if not all(c in FUNC_CHARS for c in g):
+                    out.append(g)
+    else:
+        for w in _re.findall(r"[a-z]+", phrase.lower()):
+            if len(w) < 5:
+                continue
+            for n in (5, 6, 7):
+                for i in range(len(w) - n + 1):
+                    g = w[i:i+n]
+                    if g not in EN_STOP:
+                        out.append(g)
+    return out
+_w, _sup = _dd(float), _Counter()
+for _p in phrases:
+    for _g in set(_phrase_ngrams(_p['phrase'])):
+        _w[_g] += _p['grade']; _sup[_g] += 1
+fragments = {_g: round(min(_w[_g], 9) / math.sqrt(_sup[_g]) * 10)
+             for _g in _w}
+def _pos_rule(text, dx):
+    seq = glyph_seq(text)
+    if seq is None or dx == 0:
+        return None
+    return '  pos ' + ' '.join(seq[:-1] + [seq[-1] + f"' <0 0 {dx} 0>"]) + ';'
+_sentend = ' '.join(cmap[ord(c)] for c in '。！？；' if ord(c) in cmap)
+ss01 = [f'@sentend = [{_sentend}];', 'feature ss01 {']
+_n_rules = 0
+for _p in sorted_phrases:
+    _r = _pos_rule(_p['phrase'], _p['grade'] * 12)
+    if _r: ss01.append(_r); _n_rules += 1
+for _g, _dx in sorted(fragments.items(), key=lambda kv: -len(kv[0])):
+    _r = _pos_rule(_g, _dx)
+    if _r: ss01.append(_r); _n_rules += 1
+for _x in '一二三四五六七八九十':
+    _r = _pos_rule('第' + _x, 6)
+    if _r: ss01.append(_r); _n_rules += 1
+if ord('—') in cmap:
+    ss01.append(f"  pos {cmap[ord('—')]}' <0 0 8 0>;"); _n_rules += 1
+for _c in ('首先','其次','最后','此外','同时','另外','然而','因此','总之','综上'):
+    _seq = glyph_seq(_c)
+    if _seq:
+        ss01.append('  pos @sentend ' + ' '.join(
+            _seq[:-1] + [_seq[-1] + "' <0 0 10 0>"]) + ';')
+        _n_rules += 1
+ss01.append('} ss01;')
+print('ss01 scorer rules', _n_rules, 'fragments', len(fragments))
+lines = (['languagesystem DFLT dflt;', 'languagesystem hani dflt;',
+          'languagesystem latn dflt;'] + lines + ss01)
 fea = '\n'.join(lines)
 open(HERE / 'deai.fea', 'w').write(fea)
 print('phrases compiled', len(sorted_phrases) - len(skipped), 'skipped', skipped)
