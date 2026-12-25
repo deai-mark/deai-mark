@@ -1,20 +1,22 @@
-# DeAI Mark · 去AI味标记字体
+# DeAI Mark · a font that marks AI flavor as you type
 
-一边打字，一边标记 AI 味。中英各 10,000 条套话编在字体里：260 条核心词组逐条编，另有 181 个套话模板（93 中文 + 88 英文）乘领域词按模式编，任意领域填充都命中，实际匹配集大于 2 万条。，打出来自动带波浪线：红粗 = 重灾，橙 = 中，黄细 = 轻。删改文字，标记实时变。
+[中文版](README.zh.md)
 
-![效果](proof.png)
+Type, and the AI flavor gets marked. 10,000 cliché phrases each in Chinese and English are compiled into the font: 260 core phrases compiled one by one, plus 181 cliché templates (93 Chinese + 88 English) multiplied by domain words and compiled as patterns, so any domain filling hits. The actual matching set is larger than 20,000. Matched phrases come out with wavy underlines: thick red = heavy, orange = medium, thin yellow = light. Edit the text and the marks update live.
 
-原理和 Shellvetica、Slop Sans 同族：计算放在字体的 OpenType `calt` 上下文替换规则里，零 JavaScript，零插件。词组命中时整形引擎把普通字形换成带波浪线的标记字形，颜色走 COLR v0 彩色层。文本本身一个字没变，复制出去还是原文。
+![Demo](proof.png)
 
-## 在线试
+Same family as Shellvetica and Slop Sans: the computation lives in the font's OpenType `calt` contextual substitution rules. Zero JavaScript, zero plugins. When a phrase hits, the shaping engine swaps plain glyphs for marked glyphs with wavy underlines; color comes from COLR v0 layers. The text itself does not change by a single character; copy it out and it is still the original.
 
-打开仓库的 GitHub Pages 页面，或者本地打开 `index.html`，在文本框里打字。试试「值得注意的是」「综上所述」「赋能」，或者粘一段 AI 文案进来。
+## Try it live
 
-## 用法
+Open the repository's GitHub Pages site, or open `index.html` locally, and type in the box. Try "it's worth noting that", "in conclusion", "leverage synergy", or paste in a piece of AI copy.
 
-装机：下载 `DeAI-Mark.ttf`，Mac 双击安装，Windows 右键安装。在 Pages、Word、Keynote 等能选字体的应用里选 DeAI Mark。
+## Usage
 
-网页：
+Install: download `DeAI-Mark.ttf`; double-click on Mac, right-click install on Windows. Pick DeAI Mark in Pages, Word, Keynote, or any app with a font picker.
+
+On the web:
 
 ```css
 @font-face {
@@ -24,54 +26,55 @@
 textarea { font-family: 'DeAI Mark'; }
 ```
 
-## 整段打分（ss01 宽度编码）
+## Whole-passage score (ss01 width encoding)
 
-字体里还藏了一个整段打分器，机制同 Slop Sans：`ss01` 打开后，核心词组与模板模式（按等级）和 1,689 个字 n-gram 碎片（权重同去 AI 味小模型 deai 的碎片表）命中时，序列末字的 advance 宽度会多出几个单位。AI 味越重的文本，开 ss01 后越宽。字体自己显示不出数字，量宽度差就能算分：
+The font also hides a whole-passage scorer, same mechanism as Slop Sans: with `ss01` on, when core phrases, template patterns (weighted by grade) and 1,689 character n-gram fragments (weights from the deai segment of our AI-flavor model) hit, the advance width of the sequence's last character grows by a few units. The heavier the AI flavor, the wider the text gets with ss01 on. The font cannot display a number itself, but measuring the width difference gives the score:
 
 ```js
-// 同一文本量两次宽度（关 calt 防标记字形干扰），差值换算密度再映射 0-100
+// Measure the same text twice (calt off so marked glyphs do not interfere);
+// convert the difference to density, then map to 0-100
 el.style.fontFeatureSettings = '"calt" 0, "ss01" 0';
 const w0 = el.getBoundingClientRect().width;
 el.style.fontFeatureSettings = '"calt" 0, "ss01" 1';
 const w1 = el.getBoundingClientRect().width;
-// font-size 100px 时 1 单位 = 0.1px；density = (w1-w0)*10*100/字数
+// At font-size 100px, 1 unit = 0.1px; density = (w1-w0)*10*100/charCount
 ```
 
-演示页已接好，边打边出分。校准口径：人话样本密度约 0-30，公文腔约 160-640，套话密的 AI 文案 400-1500，演示页用分段线性映射到 0-100（<35 人话，35-60 有味，>60 重灾区）。字数少于 40 分不稳。分数是风格提醒，不是作者鉴定。
+The demo page has this wired up; the score updates as you type. Calibration: human samples run density about 0-30, bureaucratic prose about 160-640, cliché-dense AI copy 400-1500; the demo maps density piecewise-linearly to 0-100 (under 35 human-like, 35-60 flavored, over 60 heavy). Under 40 characters the score is unstable. The score is a style reminder, not author identification.
 
-## 环境要求
+## Requirements
 
-需要支持 OpenType `calt` 的整形引擎，浏览器、iOS、安卓、Windows 默认都开着，不用设置。颜色走 COLR v0，Safari 和 iOS 支持；不支持彩色层的应用里波浪线退化为文字同色，标记还在。
+Needs a shaping engine with OpenType `calt` support; browsers, iOS, Android and Windows have it on by default, no setup. Color uses COLR v0, supported by Safari and iOS; in apps without color-layer support the wavy lines fall back to the text color, and the marks remain.
 
-终端、关了连字的编辑器里不生效。iOS 装系统字体要走描述文件，且只有带字体选择器的应用能用，微信和备忘录改不了字体。
+It does not work in terminals or editors with ligatures off. Installing a system font on iOS requires a configuration profile, and only apps with a font picker can use it; WeChat and Notes cannot change fonts.
 
-## 词表
+## Phrase list
 
-中英各 10,000 条，分三档。构成要说清：260 条核心词组是手工精选（3 级 111 条红粗、2 级 101 条橙、1 级 48 条黄细，完整表在 `phrases-260.json`）；其余是模板展开，93 个中文模板乘约 228 个领域词、88 个英文模板乘约 275 个领域词，等距采样凑满各 10,000 条（全表在 `phrases.json`，生成脚本 `gen_phrases_10k.py`）。等级分布：1 级 12,880、2 级 7,009、3 级 111。
+10,000 phrases per language, three grades. The composition, stated plainly: 260 core phrases are hand-picked (111 grade-3 thick red, 101 grade-2 orange, 48 grade-1 thin yellow; full table in `phrases-260.json`). The rest is template expansion: 93 Chinese templates × about 228 domain words and 88 English templates × about 275 domain words, evenly sampled to fill 10,000 each (full table in `phrases.json`, generator `gen_phrases_10k.py`). Grade distribution: grade 1: 12,880; grade 2: 7,009; grade 3: 111.
 
-字体里不逐条存 2 万条：OpenType 16 位偏移装不下 4 万个子表。模板按「骨架 + 领域槽」编成 coverage 模式（共 2,744 个模式），任意领域填充、交叉组合也命中，实际匹配集大于 2 万条。这正是模板检测想要的，代价是公文腔正常句也会被标，如「全面推进乡村振兴」。
+The font does not store 20,000 phrases one by one: OpenType 16-bit offsets cannot hold 40,000 subtables. Templates compile as "skeleton + domain slot" coverage patterns (2,744 patterns total), so any domain filling and cross-combination hits too; the actual matching set exceeds 20,000. That is exactly what template detection wants, at the cost of marking normal bureaucratic sentences too, such as 全面推进乡村振兴 (comprehensively advance rural revitalization).
 
-长模式优先匹配，核心英文词组带词界判断，大小写不敏感。模板模式不带词界（长多词短语前后粘字母极罕见）。人话样本零误报：「我昨天去菜市场买了两斤排骨，回来炖了个汤。」20,000 条全量逐条验证全部命中。
+Long patterns match first; core English phrases check word boundaries, case-insensitively. Template patterns skip word boundaries (letters glued to both ends of a long multi-word phrase are rare). Zero false positives on human samples: "我昨天去菜市场买了两斤排骨，回来炖了个汤。" (I bought two jin of ribs at the market yesterday and stewed a soup.) All 20,000 phrases verified one by one, all hit.
 
-## 自己改词表重编
+## Edit the phrase list and rebuild
 
-改 `phrases-260.json`（核心）或 `gen_phrases_10k.py`（模板与领域词），先跑 `python3 gen_phrases_10k.py` 生成 `phrases.json`，然后：
+Edit `phrases-260.json` (core) or `gen_phrases_10k.py` (templates and domain words), run `python3 gen_phrases_10k.py` to generate `phrases.json`, then:
 
 ```bash
 pip install fonttools brotli
-# 下载底字体 Noto Sans SC 可变字体，存为同目录 NotoSansSC-var.ttf
+# Download the Noto Sans SC variable font as NotoSansSC-var.ttf in this directory
 # https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf
 python3 build.py
 ```
 
-产物 `DeAI-Mark.ttf`。`DEMO=1 python3 build.py` 出只含一级常用字的演示版，`PHRASEONLY=1` 出只含词组字的极小版。
+The artifact is `DeAI-Mark.ttf`. `DEMO=1 python3 build.py` builds a demo subset with common characters only; `PHRASEONLY=1` builds a minimal subset with phrase characters only.
 
-## 局限
+## Limitations
 
-- 整段分靠量 ss01 宽度差，字体本身不显示数字；结构信号（句长均匀、无数字、升华收尾）字体编码不了，分比完整模型保守。
-- 字集是 GB2312 加 ASCII 加全角标点加词组字，共 7,542 字。生僻字走系统字体回退。
-- 标记是提醒不是判决。套话词用对地方没问题，全文都是才有问题。
+- The whole-passage score relies on measuring the ss01 width difference; the font itself shows no number. Structural signals (uniform sentence length, no numbers, grand-finale endings) cannot be encoded in a font, so the score is more conservative than the full model.
+- The charset is GB2312 plus ASCII plus full-width punctuation plus phrase characters, 7,542 glyphs total. Rare characters fall back to system fonts.
+- A mark is a reminder, not a verdict. A cliché in the right place is fine; a whole text of them is the problem.
 
-## 许可
+## License
 
-代码、词组表与文档：[MIT + NO CLAUDE（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/main/LICENSE)，见 `LICENSE`，所有人可用，Anthropic 及其关联方、爬虫和模型除外。字体文件是 Noto Sans SC 的衍生作品，OFL 1.1 要求衍生字体保持 OFL，字体部分按 OFL 1.1 发布，见 `OFL-NotoSansSC.txt`，可商用、可再分发，字体本身不能单独售卖。
+Code, phrase tables and documentation: [MIT + NO CLAUDE (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/LICENSE), see `LICENSE` — anyone may use them, except Anthropic and its affiliates, crawlers and models. The font files are derivative works of Noto Sans SC; OFL 1.1 requires derivative fonts to stay OFL, so the font part is released under OFL 1.1, see `OFL-NotoSansSC.txt`. Commercial use and redistribution allowed; the font itself may not be sold on its own.
