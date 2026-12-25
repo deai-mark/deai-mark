@@ -255,27 +255,17 @@ def make_ot_table(cls, lookups, features):
     t.table = table
     return t
 
-# MARK 单替换 lookup（等级 3/2/1，索引 0/1/2）
-mark_lookup_idx = {}
-gsub_lookups = []
-for grade in (3, 2, 1):
-    pairs = [(cmap[ord(c)], cmap[ord(c)] + f'.mark{grade}')
-             for c in sorted(mark_chars) if ord(c) in cmap
-             and cmap[ord(c)] + f'.mark{grade}' in new_glyphs]
-    pairs.sort(key=lambda p: _glyph_index[p[0]])
-    st = ot.SingleSubst(); st.Format = 2
-    st.mapping = dict(pairs)
-    mark_lookup_idx[grade] = len(gsub_lookups)
-    gsub_lookups.append(lookup(1, [st]))
+# calt 走 feaLib 编译：手工 format3 子表 GSUB 1.43MB、30 个 extension
+# lookup，iOS Safari 不触发标记（旧版 feaLib 单 lookup 正常）。
+# feaLib 共享 coverage，GSUB 约 554KB、calt 单 lookup。
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 
-letter_class = [cmap[ord(c)] for c in
-                'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ']
 def char_class(c):
     if ord(c) not in cmap:
         return None
     if c.isascii() and c.isalpha():
-        return sorted({cmap[ord(c.lower())], cmap[ord(c.upper())]})
-    return [cmap[ord(c)]]
+        return frozenset((cmap[ord(c.lower())], cmap[ord(c.upper())]))
+    return frozenset((cmap[ord(c)],))
 
 def pattern_seq(template, topics_of_len):
     pre, _, post = template.partition('{T}')
@@ -284,29 +274,27 @@ def pattern_seq(template, topics_of_len):
         cc = char_class(c)
         if cc is None: return None
         seq.append(cc)
-    L = len(topics_of_len[0])
-    for i in range(L):
+    for i in range(len(topics_of_len[0])):
         glyphs = set()
         for t in topics_of_len:
             cc = char_class(t[i])
             if cc is None: return None
             glyphs |= set(cc)
-        seq.append(sorted(glyphs))
+        seq.append(frozenset(glyphs))
     for c in post:
         cc = char_class(c)
         if cc is None: return None
         seq.append(cc)
     return seq
 
-patterns = []  # (seq, grade, en_boundary)
+patterns = []  # (seq of glyph sets, grade, en_boundary)
 for p in phrases:
     if p.get('core'):
-        seq = seq_classes(p['phrase'])
-        if seq:
+        seq = [char_class(c) for c in p['phrase']]
+        if all(seq):
             patterns.append((seq, p['grade'],
                              all(ord(c) < 128 for c in p['phrase'])))
-for templates, topics, en in ((ZH_TEMPLATES, ZH_TOPICS, False),
-                              (EN_TEMPLATES, EN_TOPICS, True)):
+for templates, topics in ((ZH_TEMPLATES, ZH_TOPICS), (EN_TEMPLATES, EN_TOPICS)):
     by_len = _dd(list)
     for t in topics:
         by_len[len(t)].append(t)
@@ -314,26 +302,40 @@ for templates, topics, en in ((ZH_TEMPLATES, ZH_TOPICS, False),
         for L, ts in sorted(by_len.items()):
             seq = pattern_seq(tpl, ts)
             if seq:
+                # 模板模式不带词界忽略：长多词短语前后粘字母极罕见，
+                # 忽略子表会把子表数撑爆 64KB 偏移窗口
                 patterns.append((seq, grade, False))
 patterns.sort(key=lambda x: (-len(x[0]), -x[1]))
-print('patterns', len(patterns), 'core', sum(1 for p in phrases if p.get('core')))
+print('patterns', len(patterns))
 
-skipped = []
-calt_subtables = []
+_fea = []
+for grade in (3, 2, 1):
+    _fea.append(f'lookup MARK{grade} {{')
+    for c in sorted(mark_chars):
+        if ord(c) in cmap and cmap[ord(c)] + f'.mark{grade}' in new_glyphs:
+            _fea.append(f" sub {cmap[ord(c)]} by {cmap[ord(c)]}.mark{grade};")
+    _fea.append(f'}} MARK{grade};')
+_fea.append('@LETTERS=[' + ' '.join(
+    cmap[ord(c)] for c in
+    'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ') + '];')
+_class_ids = {}
+def _cls(s):
+    if len(s) == 1:
+        return next(iter(s))
+    if s not in _class_ids:
+        _class_ids[s] = f'@C{len(_class_ids)}'
+    return _class_ids[s]
+_rules = []
 for seq, grade, en in patterns:
+    toks = [_cls(s) for s in seq]
     if en:
-        # 英文词界：前后是字母则忽略（空 records 子表排在命中子表前）
-        calt_subtables.append(chain_subst(seq, [], backtrack=[letter_class]))
-        calt_subtables.append(chain_subst(seq, [], lookahead=[letter_class]))
-    records = [(i, mark_lookup_idx[grade]) for i in range(len(seq))]
-    calt_subtables.append(chain_subst(seq, records))
-_CH = 100
-calt_lookup_idx = []
-for _i in range(0, len(calt_subtables), _CH):
-    calt_lookup_idx.append(len(gsub_lookups))
-    gsub_lookups.append(lookup(6, calt_subtables[_i:_i+_CH]))
-font['GSUB'] = make_ot_table(ot.GSUB, gsub_lookups, {'calt': calt_lookup_idx})
-print('patterns compiled', len(patterns), 'calt subtables', len(calt_subtables))
+        _rules.append(" ignore sub @LETTERS " + " ".join(t + "'" for t in toks) + ";")
+        _rules.append(" ignore sub " + " ".join(t + "'" for t in toks) + " @LETTERS;")
+    _rules.append(" sub " + " ".join(f"{t}' lookup MARK{grade}" for t in toks) + ";")
+_fea += [f"{cid}=[{' '.join(sorted(s))}];" for s, cid in _class_ids.items()]
+_fea += ['feature calt {'] + _rules + ['} calt;']
+addOpenTypeFeaturesFromString(font, '\n'.join(_fea))
+print('calt fea compiled, classes', len(_class_ids), 'rules', len(_rules))
 
 # ---------- 6. ss01 整段打分（宽度编码） ----------
 # 词组按等级×12、核心词组 n-gram 碎片按 deai 同表权重、序数/破折号/句首连接词。
@@ -406,6 +408,7 @@ for dx in dx_values:
 score_subtables = [chain_pos(seq, [(len(seq) - 1, dx_lookup_idx[dx])],
                              backtrack=bt)
                    for seq, dx, bt in score_rules]
+_CH = 100
 score_lookup_idx = []
 for _i in range(0, len(score_subtables), _CH):
     score_lookup_idx.append(len(gpos_lookups))
