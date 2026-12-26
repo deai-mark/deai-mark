@@ -230,20 +230,22 @@ textarea {
 
 
 
+
+<button id="lang-toggle" type="button">中文</button>
+
 <style>
-#lang-toggle{position:fixed;top:14px;right:118px;z-index:10;font-size:14px;line-height:1;
- background:rgba(255,255,255,.9);padding:8px 14px;border:1px solid #dddcd6;border-radius:999px;
- cursor:pointer;color:#1c1c1a;font-family:inherit}
+#lang-toggle{position:fixed;top:14px;right:116px;z-index:999;font-size:14px;line-height:1;
+ background:#fff;padding:9px 14px;border:1px solid #b9b7ae;border-radius:999px;min-height:36px;
+ cursor:pointer;color:#1c1c1a;font-family:inherit;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #lang-toggle:hover{border-color:#a63a2b;color:#a63a2b}
-@media(max-width:560px){#lang-toggle{right:108px}}
+@media(max-width:560px){#lang-toggle{right:112px;padding:9px 12px}}
 </style>
 <script>
 (function(){
 var DICT={"关于我": "About", "关于我 @_chinaflow": "About @_chinaflow", "在线试": "Try it live", "红粗": "Thick red", "重灾": "heavy", "橙": "Orange", "中": "medium", "黄细": "Thin yellow", "轻": "light", "重播打字演示": "Replay typing demo", "模型加载中……": "Loading model…", "GitHub 仓库": "GitHub repository", "去AI味标记字体 DeAI Mark": "DeAI Mark, the AI-flavor marking font", "中英各 10,000 条套话编在字体里，打字即标波浪线。删改文字，标记实时变；整段 AI 味分也实时算，不上传文字。": "10,000 cliché phrases in each of Chinese and English, compiled into the font. Type and wavy underlines appear; edit and marks update live. The whole-paragraph AI-flavor score is computed in real time, with no text uploaded.", "中英词组规则": "Chinese + English phrase rules", "核心词组 + 套话模板": "core phrases + cliché templates", "字集字符": "glyphs in charset", "文字上传": "text uploaded", "整段 AI 味分": "Whole-paragraph AI-flavor score", "划选任意一段文字，这里单独给那一段打分。": "Select any passage to score that passage alone here.", "试试打「值得注意的是」「综上所述」「赋能」，或者粘一段 AI 文案进来。生僻字不在演示版字集里，会用系统字体显示。": "Try typing a cliché phrase in Chinese or English, or paste some AI-written copy. Rare characters outside the demo charset fall back to a system font.", "它怎么算分": "How the score works", "词组构成：260 条核心词组逐条编入，外加 181 个套话模板乘领域词，任意领域填充都命中，凑满中英各 10,000 条。": "Phrase makeup: 260 core phrases compiled one by one, plus 181 cliché templates multiplied by domain words, so any domain filling hits, reaching 10,000 in each of Chinese and English.", "波浪线靠 OpenType calt 上下文替换，浏览器和文档软件默认开着。": "Wavy lines use OpenType calt contextual substitution, on by default in browsers and document apps.", "整段分藏在字体宽度里（ss01），页面量开关前后的宽度差得出，所以不上传文字也能算。": "The paragraph score hides in glyph widths (ss01); the page measures the width difference with the feature on and off, so scoring needs no upload.", "下载字体": "Download the font", "完整版，字集 7,542 个字符，内含中英各 10,000 条词组标记规则。Mac 双击安装，Windows 右键安装，Pages、Word、Keynote 里选 DeAI Mark": "Full version, 7,542 glyphs, with 10,000 Chinese and 10,000 English marking rules inside. Double-click to install on Mac, right-click on Windows, then pick DeAI Mark in Pages, Word, or Keynote", "网页版，@font-face 引入": "web version, via @font-face", "词表 phrases.json、构建脚本、许可证都在里面，可改词表自己重编": "phrase list phrases.json, build scripts and licenses inside; edit the list and rebuild your own", "网页里用，不下载也行": "Use it on a web page, no download", "贴这段 CSS：": "Paste this CSS:", "说明": "Notes", "底字体 Noto Sans SC，SIL Open Font License 1.1，可商用、可再分发，字体本身不能单独售卖。": "Base font Noto Sans SC under SIL Open Font License 1.1: commercial use and redistribution allowed; the font itself may not be sold on its own.", "需要支持 OpenType calt 的环境，浏览器和文档软件默认都开着。": "Needs an environment with OpenType calt support; browsers and document apps have it on by default.", "iOS 只有带字体选择器的应用能用装好的字体，微信和备忘录改不了。": "On iOS only apps with a font picker can use installed fonts; WeChat and Notes cannot switch."}, FRAG=[["# 抽正文", "# extract article text"], ["候选首行批量排名", "rank candidate first lines"], ["# 查AI味", "# AI-flavor check"], ["候选一", "candidate one"], ["候选二", "candidate two"], ["一段文案……", "some copy..."], ["Python 版，零依赖", "Python, zero dependencies"], ["Python 版抽正文才需要，另需 node 或 bun", "only for Python extraction; also needs node or bun"], ["写几条候选首行，一行一条。", "Write a few candidate first lines, one per line."], ["模型没加载出来，刷新试试。", "Model failed to load; try refreshing."], ["人话", "Human-like"], ["重灾区", "Heavy AI flavor"], ["有味", "AI-flavored"], ["多写几句再看分", "Write a few more sentences for a score"], ["划选任意一段文字，这里单独给那一段打分。", "Select any passage to score that passage alone here."], ["字数少，分不稳", "few characters, score unstable"], ["字，太短分不稳，多划一点。", " chars, too short for a stable score; select more."], ["选中 ", "Selected "], ["字 · AI 味分", " chars · AI-flavor score"], ["太空", "too vague"], ["刚好", "just right"], ["过载", "overloaded"], ["升华收尾", "grand finale"], ["删，停在最后一个事实/数字上", "delete; end on the last fact or number"], ["宣布句", "announcement"], ["删宣布句，直接写内容", "delete the announcement, write the content"], ["序数", "ordinals"], ["序数≥3是清单腔，只留一个动作讲透", "3+ ordinals read like a checklist; keep one action and explain it fully"], ["抽象黑话", "abstract jargon"], ["换具体动作或数字，跟不上就删", "swap in a concrete action or number, or delete"], ["排比", "parallel triple"], ["排比三连拆开，句长拉开", "break the parallel triple; vary sentence lengths"], ["无源引用", "unsourced claim"], ["给具体来源（谁/哪年/多少样本），给不出删论断", "cite a concrete source (who, which year, how many samples), or delete the claim"], ["模板", "template"], ["拆短句，换主语开头", "split into short sentences; start with the subject"], ["正确废话", "empty truism"], ["删整句，或换成具体时间/地点/数字", "delete the sentence, or swap in a concrete time, place or number"], ["翻案腔", "not-X-but-Y"], ["要说的B直接说B，删A", "say B directly; delete A"], ["连接套话", "connective cliché"], ["删掉，直接说下一句", "delete; go straight to the next sentence"], ["造比喻", "coined metaphor"], ["删比喻，说本体发生了什么", "delete the metaphor; say what actually happened"]];
 var lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
 var orig=new WeakMap(), origTitle=document.title;
-var btn=document.createElement('button'); btn.id='lang-toggle'; btn.type='button';
-document.body.appendChild(btn);
+var btn=document.getElementById('lang-toggle'); if(!btn){btn=document.createElement('button'); btn.id='lang-toggle'; btn.type='button'; document.body.appendChild(btn);}
 function tr(s){
   var t=s.trim();
   if(DICT[t]) return s.replace(t,DICT[t]);
@@ -273,20 +275,10 @@ function walk(root){
 }
 
 var SAMPLES={
- cands:{zh:"在当今快速发展的时代
-她离1969年登月1999年，离金字塔建成2530年
-1932年，澳大利亚军队向鸸鹋开战，报告说打死986只后撤退
-30轮循环，一段DNA扩增10亿倍，1983年穆利斯想出来的
-哈代坐出租车去看拉马努金，车牌1729，他说这数没意思",
-        en:"In today's fast-paced world
-Cleopatra lived closer to the iPhone than to the building of the pyramids
-In 1932 the Australian army declared war on emus and retreated after killing 986
-30 cycles multiply a strand of DNA a billion times; Mullis thought of it in 1983
-Hardy took a taxi to see Ramanujan; the cab number was 1729"},
- body:{zh:"值得注意的是，在当今快速发展的时代，我们深入探讨如何赋能。
-综上所述，这意味着不断提升核心竞争力，才能实现高质量发展。",
-       en:"It's worth noting that in today's fast-paced world, we delve into how to leverage synergy.
-In conclusion, this means continuously enhancing core competitiveness to achieve high-quality growth."},
+ cands:{zh:"在当今快速发展的时代\n她离1969年登月1999年，离金字塔建成2530年\n1932年，澳大利亚军队向鸸鹋开战，报告说打死986只后撤退\n30轮循环，一段DNA扩增10亿倍，1983年穆利斯想出来的\n哈代坐出租车去看拉马努金，车牌1729，他说这数没意思",
+        en:"In today's fast-paced world\nCleopatra lived closer to the iPhone than to the building of the pyramids\nIn 1932 the Australian army declared war on emus and retreated after killing 986\n30 cycles multiply a strand of DNA a billion times; Mullis thought of it in 1983\nHardy took a taxi to see Ramanujan; the cab number was 1729"},
+ body:{zh:"值得注意的是，在当今快速发展的时代，我们深入探讨如何赋能。\n综上所述，这意味着不断提升核心竞争力，才能实现高质量发展。",
+       en:"It's worth noting that in today's fast-paced world, we delve into how to leverage synergy.\nIn conclusion, this means continuously enhancing core competitiveness to achieve high-quality growth."},
  "demo-ta":{zh:"值得注意的是，在当今快速发展的时代，赋能已经成为行业共识。综上所述，这意味着我们要 delve into the digital landscape。Furthermore, it is important to note that 这件事很重要。",
        en:"It's worth noting that in today's fast-paced world, leveraging synergy has become an industry consensus. In conclusion, this means we must delve into the digital landscape. Furthermore, it is important to note that this matters."}};
 function swapSamples(){
@@ -304,7 +296,7 @@ function swapSamples(){
 function apply(){
   document.documentElement.lang = lang==='zh'?'zh-CN':'en';
   document.title = lang==='en' ? tr(origTitle) : origTitle;
-  btn.textContent = lang==='zh' ? 'EN' : '中文';
+  btn.textContent = lang==='zh' ? 'English' : '中文';
   walk(document.body);
   swapSamples();
 }
